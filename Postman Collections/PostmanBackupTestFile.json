@@ -1,0 +1,253 @@
+{
+	"info": {
+		"_postman_id": "e165a0fd-7824-473e-baef-0ab55ab7bbbb",
+		"name": "Mason Practice",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Data driven csv post",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "3e830c95-3888-4d90-b1be-6068ef6bdf1b",
+						"exec": [
+							"pm.test(\"Response status code is 201\", function () {\r",
+							"  pm.expect(pm.response.code).to.equal(201);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Verify title and body\", function (){\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.title).to.eql(['title']);\r",
+							"    pm.expect(jsonData.body).to.eql(data['body']);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "7c9a642b-cb3b-463b-a9a8-49755a12b081",
+						"exec": [
+							"let title = pm.collectionVariables.get('incrementTitle');\r",
+							"let body = pm.collectionVariables.get('incrementBody');\r",
+							"\r",
+							"title ++;\r",
+							"body ++;\r",
+							"\r",
+							"pm.collectionVariables.set(\"incrementTitle\", title)\r",
+							"\r",
+							"pm.collectionVariables.set(\"incrementBody\", body)\r",
+							"\r",
+							"pm.iterationData.get('csvTitle');\r",
+							"pm.iterationData.get('csvBody');\r",
+							"let csvTitle = pm.iterationData.get('csvTitle');\r",
+							"let csvBody = pm.iterationData.get('csvBody');"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"id": "a52d1159-bec8-4ad0-8eeb-b01523d41112",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "title",
+						"value": "mason's title",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"userid\": \"{{userid}}\",\r\n    // \"title\": \"{{title {{incrementTitle}}}}\",\r\n    // \"body\": \"body {{incrementBody}}\"\r\n    \"title\": \"{{csvTitle}}\",\r\n    \"body\": \"{{csvBody}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://jsonplaceholder.typicode.com/posts?userid",
+					"protocol": "https",
+					"host": [
+						"jsonplaceholder",
+						"typicode",
+						"com"
+					],
+					"path": [
+						"posts"
+					],
+					"query": [
+						{
+							"key": "userid",
+							"value": null
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Data driven csv get",
+			"id": "2975c8d3-5b77-4380-ac1f-34c9ab90688b",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"id": "80da14e3-e7df-4d87-b187-a24596cccda2",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": "81.137.246.168:8081"
+			},
+			"response": []
+		},
+		{
+			"name": "https://api.apilayer.com/exchangerates_data/",
+			"id": "1dacd8d6-b6a3-4658-b7d1-1bfe7bb25218",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true,
+				"disabledSystemHeaders": {}
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "apikey",
+						"value": "39b079e381a08faa58ecd04be35d3e26",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://api.exchangeratesapi.io/v1/latest?access_key=39b079e381a08faa58ecd04be35d3e26",
+					"protocol": "http",
+					"host": [
+						"api",
+						"exchangeratesapi",
+						"io"
+					],
+					"path": [
+						"v1",
+						"latest"
+					],
+					"query": [
+						{
+							"key": "access_key",
+							"value": "39b079e381a08faa58ecd04be35d3e26"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "postman Chai test",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "7bce327b-376e-45e7-a5ca-88d1da4c5a1c",
+						"exec": [
+							"console.log('pm.info:', pm.info);\r",
+							"console.log('typeof pm.expect:', typeof pm.expect);\r",
+							"\r",
+							"pm.test(\"Check Chai schema plugin\", function () {\r",
+							"    try {\r",
+							"        // Try the Chai JSON Schema matcher\r",
+							"        pm.expect({ test: true }).to.have.schema({ type: \"object\" });\r",
+							"        console.log(\"✅ Chai schema plugin is available\");\r",
+							"    } catch (err) {\r",
+							"        console.log(\"❌ Chai schema plugin NOT available:\", err.message);\r",
+							"    }\r",
+							"\r",
+							"    try {\r",
+							"        pm.expect({ test: true }).to.have.jsonSchema({ type: \"object\" });\r",
+							"        console.log(\"✅ Chai JSON Schema plugin is available\");\r",
+							"    } catch (err) {\r",
+							"        console.log(\"❌ Chai JSON Schema plugin NOT available:\", err.message);\r",
+							"    }\r",
+							"});\r",
+							"\r",
+							"\r",
+							"console.log(pm.info.postmanRuntime);\r",
+							"console.log(pm.info);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"id": "677848b0-39a5-4b67-ae4e-46559c533b29",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": "https://postman-echo.com/get"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"id": "b70141f2-9af0-4c85-8da6-416b6dd2aca6",
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"id": "2b9d0267-0d15-45fa-8f51-b4f0ff6ddc49",
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "incrementTitle",
+			"value": ""
+		},
+		{
+			"key": "incrementBody",
+			"value": ""
+		}
+	]
+}
